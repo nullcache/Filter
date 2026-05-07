@@ -1,0 +1,18 @@
+#!name=nhentai 网页净化
+#!desc=去广告，阻止弹窗
+#!author=nullcache
+#!moduleUrl=https://raw.githubusercontent.com/nullcache/Filter/master/module/nhentai.sgmodule
+
+[Rule]
+DOMAIN-SUFFIX,tsyndicate.com,REJECT
+DOMAIN-SUFFIX,xlivrdr.com,REJECT
+DOMAIN-SUFFIX,doppiocdn.com,REJECT
+DOMAIN-SUFFIX,strpst.com,REJECT
+DOMAIN-SUFFIX,uuidksinc.net,REJECT
+
+[Script]
+nhentai.zone = type=http-response, pattern=^https?:\/\/nhentai\.net\/api\/v2\/zones(?:\/(?:pu|h|i))?\/?(?:[?#]|$), script-path=https://raw.githubusercontent.com/nullcache/Filter/master/scripts/nhentai.js, requires-body=true, max-size=-1, timeout=10, engine=auto
+nhentai = type=http-response, pattern=^https?:\/\/nhentai\.net\/(?!(?:_app\/|cdn-cgi\/|api\/|flags\/))(?!.*\.(?:js|css|webp|png|jpg|jpeg|svg|ico|woff|woff2|json|mp4|m3u8)), script-path=https://raw.githubusercontent.com/nullcache/Filter/master/scripts/nhentai.js, requires-body=true, max-size=-1, timeout=30, engine=auto
+
+[MITM]
+hostname = %APPEND% nhentai.net
